@@ -1,5 +1,6 @@
 package notifications.cron;
 
+import notifications.AbstractTest;
 import notifications.model.Notification;
 import notifications.repository.NotificationRepository;
 import org.junit.jupiter.api.Test;
@@ -15,14 +16,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@SpringBootTest
-@ActiveProfiles("test")
-@TestPropertySource(properties = {
-        "spring.datasource.url=jdbc:h2:mem:cleaner;MODE=MariaDB;DB_CLOSE_DELAY=-1",
-        "spring.datasource.username=sa",
-        "spring.datasource.password=",
-        "spring.jpa.hibernate.ddl-auto=none"})
-class ResourceCleanerTest {
+class ResourceCleanerTest extends AbstractTest {
 
     @Autowired
     NotificationRepository repository;

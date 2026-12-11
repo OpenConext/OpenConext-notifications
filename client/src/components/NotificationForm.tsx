@@ -54,6 +54,12 @@ const endOfDay = (date: Date) =>
     new Date(date.getFullYear(), date.getMonth(), date.getDate(), 23, 59, 59);
 
 const today = () => startOfDay(new Date());
+// the start may lie one day in the past, so a notification can be active right away
+const earliestStart = () => {
+    const date = today();
+    date.setDate(date.getDate() - 1);
+    return date;
+};
 const defaultEnd = () => {
     const date = today();
     date.setDate(date.getDate() + 5);
@@ -116,7 +122,7 @@ export const NotificationForm = ({
     // an existing notification may keep a start date that has passed since
     const startInPast =
         startDate !== undefined &&
-        startDate < today() &&
+        startDate < earliestStart() &&
         startDate.getTime() !== initialStart?.getTime();
     const valid = validPeriod && !startInPast && !textMissing && !appMissing;
 
@@ -219,7 +225,7 @@ export const NotificationForm = ({
                         date={startDate}
                         onDateChange={changeStart}
                         calendarProps={{
-                            disabled: { before: today() },
+                            disabled: { before: earliestStart() },
                         }}
                         showClear={false}
                         formatDate={formatDate}

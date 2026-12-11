@@ -47,7 +47,7 @@ const en: AppTranslation = {
             text: 'Text (markdown)',
             invalidPeriod: 'The end must be after the start',
             noApplications: 'No applications found',
-            startInPast: 'The start cannot be in the past',
+            startInPast: 'The start cannot be more than one day in the past',
             targetAppPlaceholder: 'Select an application',
             notificationType: 'Type',
             notificationTypes: {

@@ -46,7 +46,8 @@ const nl: AppTranslation = {
             endsAt: 'Einde',
             text: 'Tekst (markdown)',
             noApplications: 'Geen applicaties gevonden',
-            startInPast: 'De start mag niet in het verleden liggen',
+            startInPast:
+                'De start mag niet meer dan één dag in het verleden liggen',
             targetAppPlaceholder: 'Kies een applicatie',
             notificationType: 'Type',
             notificationTypes: {

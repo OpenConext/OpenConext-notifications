@@ -23,11 +23,16 @@ export default function EditNotification() {
             updateNotification(id, input),
         onSuccess: async () => {
             toast.success(I18n.t('notifications.saved'));
+            // Only mark as stale: the list refetches once when it mounts after
+            // the navigation and the detail is refetched on the next visit.
+            // Refetching here would fire requests for a page we are leaving.
             await queryClient.invalidateQueries({
                 queryKey: ['notifications'],
+                refetchType: 'none',
             });
             await queryClient.invalidateQueries({
                 queryKey: ['notification', id],
+                refetchType: 'none',
             });
             await navigate('/');
         },

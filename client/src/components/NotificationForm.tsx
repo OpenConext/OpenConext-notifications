@@ -12,10 +12,16 @@ import {
     ComboboxList,
     DatePickerInput,
     Label,
+    NativeSelect,
+    NativeSelectOption,
     Spinner,
 } from '@surfnet/curve-react';
 
-import type { NotificationInput } from '../api/notifications';
+import {
+    type NotificationInput,
+    type NotificationType,
+    notificationTypes,
+} from '../api/notifications';
 import I18n from '../locale/I18n';
 import { previewSchema } from '../markdown/previewSchema';
 import { useConfigStore } from '../store/config';
@@ -79,6 +85,9 @@ export const NotificationForm = ({
     const [targetApp, setTargetApp] = useState<string | null>(
         initial?.targetApp ?? null,
     );
+    const [notificationType, setNotificationType] = useState<NotificationType>(
+        initial?.notificationType ?? 'INFO',
+    );
     const [submitted, setSubmitted] = useState(false);
     const initialStart = initial
         ? startOfDay(new Date(initial.startAt))
@@ -122,56 +131,82 @@ export const NotificationForm = ({
                 }
                 onSave({
                     targetApp,
+                    notificationType,
                     htmlText: text,
                     startAt: startOfDay(startDate).toISOString(),
                     endsAt: endOfDay(endDate).toISOString(),
                 });
             }}
         >
-            <div className="field">
-                <Label htmlFor="targetApp">
-                    {I18n.t('notifications.form.targetApp')}
-                </Label>
-                <Combobox
-                    items={targetApps}
-                    value={targetApp}
-                    onValueChange={(value) =>
-                        setTargetApp(value as string | null)
-                    }
-                >
-                    <div className="combobox">
-                        <ComboboxInput
-                            id="targetApp"
-                            data-testid="form-target-app"
-                            showClear={false}
-                            placeholder={I18n.t(
-                                'notifications.form.targetAppPlaceholder',
-                            )}
-                            aria-invalid={submitted && appMissing}
-                        />
-                    </div>
-                    <ComboboxContent>
-                        <ComboboxEmpty>
-                            {I18n.t('notifications.form.noApplications')}
-                        </ComboboxEmpty>
-                        <ComboboxList>
-                            {(app: string) => (
-                                <ComboboxItem key={app} value={app}>
-                                    {app}
-                                </ComboboxItem>
-                            )}
-                        </ComboboxList>
-                    </ComboboxContent>
-                </Combobox>
-                {submitted && appMissing && (
-                    <div
-                        role="alert"
-                        className="field-error"
-                        data-testid="form-target-app-error"
+            <div className="dates">
+                <div className="field">
+                    <Label htmlFor="targetApp">
+                        {I18n.t('notifications.form.targetApp')}
+                    </Label>
+                    <Combobox
+                        items={targetApps}
+                        value={targetApp}
+                        onValueChange={(value) =>
+                            setTargetApp(value as string | null)
+                        }
                     >
-                        {I18n.t('notifications.form.targetAppRequired')}
-                    </div>
-                )}
+                        <div className="combobox">
+                            <ComboboxInput
+                                id="targetApp"
+                                data-testid="form-target-app"
+                                showClear={false}
+                                placeholder={I18n.t(
+                                    'notifications.form.targetAppPlaceholder',
+                                )}
+                                aria-invalid={submitted && appMissing}
+                            />
+                        </div>
+                        <ComboboxContent>
+                            <ComboboxEmpty>
+                                {I18n.t('notifications.form.noApplications')}
+                            </ComboboxEmpty>
+                            <ComboboxList>
+                                {(app: string) => (
+                                    <ComboboxItem key={app} value={app}>
+                                        {app}
+                                    </ComboboxItem>
+                                )}
+                            </ComboboxList>
+                        </ComboboxContent>
+                    </Combobox>
+                    {submitted && appMissing && (
+                        <div
+                            role="alert"
+                            className="field-error"
+                            data-testid="form-target-app-error"
+                        >
+                            {I18n.t('notifications.form.targetAppRequired')}
+                        </div>
+                    )}
+                </div>
+                <div className="field">
+                    <Label htmlFor="notificationType">
+                        {I18n.t('notifications.form.notificationType')}
+                    </Label>
+                    <NativeSelect
+                        id="notificationType"
+                        data-testid="form-notification-type"
+                        value={notificationType}
+                        onChange={(e) =>
+                            setNotificationType(
+                                e.target.value as NotificationType,
+                            )
+                        }
+                    >
+                        {notificationTypes.map((type) => (
+                            <NativeSelectOption key={type} value={type}>
+                                {I18n.t(
+                                    `notifications.form.notificationTypes.${type}`,
+                                )}
+                            </NativeSelectOption>
+                        ))}
+                    </NativeSelect>
+                </div>
             </div>
             <div className="dates">
                 <div className="field">

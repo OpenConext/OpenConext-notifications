@@ -29,6 +29,7 @@ export type AppTranslation = {
         saved: string;
         deleted: string;
         columns: {
+            notificationType: string;
             targetApp: string;
             startAt: string;
             endsAt: string;
@@ -45,6 +46,8 @@ export type AppTranslation = {
             noApplications: string;
             startInPast: string;
             targetAppPlaceholder: string;
+            notificationType: string;
+            notificationTypes: Record<'INFO' | 'WARNING' | 'DANGER', string>;
             targetAppRequired: string;
             textRequired: string;
         };
@@ -65,6 +68,7 @@ export type AppTranslation = {
         htmlDescription: string;
         markdownDescription: string;
         responseTitle: string;
+        typeDescription: string;
         unauthorized: string;
         howTitle: string;
         howSource: string;

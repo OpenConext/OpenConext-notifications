@@ -80,6 +80,7 @@ public class NotificationController {
         notification.setEndsAt(request.endsAt());
         notification.setHtmlText(request.htmlText());
         notification.setTargetApp(request.targetApp());
+        notification.setNotificationType(request.notificationType());
     }
 
     private void validate(NotificationRequest request) {

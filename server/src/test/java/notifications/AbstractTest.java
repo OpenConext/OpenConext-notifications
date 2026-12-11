@@ -15,6 +15,7 @@ import io.restassured.filter.cookie.CookieFilter;
 import io.restassured.http.Headers;
 import lombok.SneakyThrows;
 import notifications.model.Notification;
+import notifications.model.NotificationType;
 import notifications.repository.NotificationRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -242,12 +243,13 @@ public abstract class AbstractTest {
     private void doSeed() {
         this.notificationRepository.deleteAll();
         Instant now = Instant.now();
-        save("myconext", "Hello **bold** <script>alert(1)</script>", now.minus(1, ChronoUnit.HOURS), now.plus(1, ChronoUnit.HOURS));
-        save("myconext", "expired", now.minus(3, ChronoUnit.HOURS), now.minus(2, ChronoUnit.HOURS));
-        save("servicedesk", "other app", now.minus(1, ChronoUnit.HOURS), now.plus(1, ChronoUnit.HOURS));
+        save("myconext", "Hello **bold** <script>alert(1)</script>", now.minus(1, ChronoUnit.HOURS), now.plus(1, ChronoUnit.HOURS), NotificationType.WARNING);
+        save("myconext", "expired", now.minus(3, ChronoUnit.HOURS), now.minus(2, ChronoUnit.HOURS), NotificationType.INFO);
+        save("servicedesk", "other app", now.minus(1, ChronoUnit.HOURS), now.plus(1, ChronoUnit.HOURS), NotificationType.DANGER);
     }
 
-    private void save(String app, String text, Instant start, Instant end) {
+    private void save(String app, String text, Instant start, Instant end,
+                      NotificationType type) {
         Notification n = new Notification();
         n.setCreatedAt(Instant.now());
         n.setCreator("test");
@@ -255,6 +257,7 @@ public abstract class AbstractTest {
         n.setHtmlText(text);
         n.setStartAt(start);
         n.setEndsAt(end);
+        n.setNotificationType(type);
         this.notificationRepository.save(n);
     }
 }

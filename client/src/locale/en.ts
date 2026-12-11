@@ -32,6 +32,7 @@ const en: AppTranslation = {
         saved: 'Notification saved',
         deleted: 'Notification deleted',
         columns: {
+            notificationType: 'Type',
             targetApp: 'Application',
             startAt: 'Starts',
             endsAt: 'Ends',
@@ -48,6 +49,12 @@ const en: AppTranslation = {
             noApplications: 'No applications found',
             startInPast: 'The start cannot be in the past',
             targetAppPlaceholder: 'Select an application',
+            notificationType: 'Type',
+            notificationTypes: {
+                INFO: 'Info',
+                WARNING: 'Warning',
+                DANGER: 'Danger',
+            },
             targetAppRequired: 'Select an application',
             textRequired: 'Enter the text of the notification',
         },
@@ -70,6 +77,8 @@ const en: AppTranslation = {
             'The text rendered (and sanitized) as HTML, this is the default:',
         markdownDescription: 'The markdown source:',
         responseTitle: 'Response',
+        typeDescription:
+            'The notificationType is INFO, WARNING or DANGER, so the application can show the notification in a matching style.',
         unauthorized: 'A wrong username or password returns 401.',
         howTitle: 'How it works',
         howSource:

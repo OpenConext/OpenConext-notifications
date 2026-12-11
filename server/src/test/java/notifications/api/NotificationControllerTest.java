@@ -165,8 +165,17 @@ class NotificationControllerTest extends AbstractTest {
     }
 
     private static Map<String, Object> body(Instant startAt, Instant endsAt, String htmlText, String targetApp) {
-        return Map.of("startAt", startAt.toString(), "endsAt", endsAt.toString(),
-                "htmlText", htmlText, "targetApp", targetApp);
+        return body(startAt, endsAt, htmlText, targetApp, "INFO");
+    }
+
+    private static Map<String, Object> body(Instant startAt, Instant endsAt, String htmlText, String targetApp,
+                                            String notificationType) {
+        Map<String, Object> body = new java.util.HashMap<>(Map.of("startAt", startAt.toString(),
+                "endsAt", endsAt.toString(), "htmlText", htmlText, "targetApp", targetApp));
+        if (notificationType != null) {
+            body.put("notificationType", notificationType);
+        }
+        return body;
     }
 
     /** A state changing request, with the session cookie and the CSRF token from the login flow */

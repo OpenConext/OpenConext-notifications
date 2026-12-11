@@ -1,5 +1,13 @@
 import { apiFetch } from './apiFetch';
 
+export type NotificationType = 'INFO' | 'WARNING' | 'DANGER';
+
+export const notificationTypes: NotificationType[] = [
+    'INFO',
+    'WARNING',
+    'DANGER',
+];
+
 export type Notification = {
     id: number;
     createdAt: string;
@@ -8,11 +16,12 @@ export type Notification = {
     creator: string;
     htmlText: string;
     targetApp: string;
+    notificationType: NotificationType;
 };
 
 export type NotificationInput = Pick<
     Notification,
-    'startAt' | 'endsAt' | 'htmlText' | 'targetApp'
+    'startAt' | 'endsAt' | 'htmlText' | 'targetApp' | 'notificationType'
 >;
 
 export const fetchNotifications = () =>

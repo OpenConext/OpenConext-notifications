@@ -53,11 +53,18 @@ import I18n from '../locale/I18n';
 
 const PAGE_SIZE = 10;
 
-type SortKey = 'targetApp' | 'startAt' | 'endsAt' | 'creator' | 'htmlText';
+type SortKey =
+    | 'targetApp'
+    | 'notificationType'
+    | 'startAt'
+    | 'endsAt'
+    | 'creator'
+    | 'htmlText';
 type Direction = 'asc' | 'desc';
 
 const COLUMNS: SortKey[] = [
     'targetApp',
+    'notificationType',
     'startAt',
     'endsAt',
     'creator',
@@ -66,9 +73,13 @@ const COLUMNS: SortKey[] = [
 
 const format = (iso: string) => new Date(iso).toLocaleString(I18n.locale);
 
+const typeLabel = (n: Notification) =>
+    I18n.t(`notifications.form.notificationTypes.${n.notificationType}`);
+
 const matches = (n: Notification, query: string) =>
     [
         n.targetApp,
+        typeLabel(n),
         n.creator,
         n.htmlText,
         format(n.startAt),
@@ -265,6 +276,14 @@ export const NotificationsTable = () => {
                                             )}
                                         >
                                             {n.targetApp}
+                                        </TableCell>
+                                        <TableCell
+                                            data-testid="notification-type"
+                                            data-label={I18n.t(
+                                                'notifications.columns.notificationType',
+                                            )}
+                                        >
+                                            {typeLabel(n)}
                                         </TableCell>
                                         <TableCell
                                             data-label={I18n.t(

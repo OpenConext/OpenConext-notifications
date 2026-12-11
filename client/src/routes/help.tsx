@@ -2,7 +2,7 @@ import { Header } from '../components/Header';
 import I18n from '../locale/I18n';
 import './help.scss';
 
-const baseUrl = () => 'https://notifications.example.surfconext.nl/';
+const baseUrl = () => 'https://notifications.example.surfconext.nl';
 
 const RESPONSE = `[
   {
@@ -11,7 +11,8 @@ const RESPONSE = `[
     "endsAt": "2026-11-27T22:59:59Z",
     "creator": "jane.doe@example.com",
     "text": "<p>Planned <strong>maintenance</strong> tonight</p>\\n",
-    "format": "html"
+    "format": "html",
+    "notificationType": "WARNING"
   }
 ]`;
 
@@ -41,6 +42,7 @@ export default function Help() {
                 <pre>
                     <code>{RESPONSE}</code>
                 </pre>
+                <p>{I18n.t('help.typeDescription')}</p>
                 <p>{I18n.t('help.unauthorized')}</p>
 
                 <h2>{I18n.t('help.howTitle')}</h2>

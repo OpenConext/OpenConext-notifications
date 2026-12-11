@@ -35,6 +35,7 @@ class ExternalNotificationControllerTest extends AbstractTest {
                 notification.get("text"));
         assertEquals("html", notification.get("format"));
         assertEquals("test", notification.get("creator"));
+        assertEquals("WARNING", notification.get("notificationType"));
     }
 
     @Test

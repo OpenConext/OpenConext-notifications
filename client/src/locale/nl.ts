@@ -32,6 +32,7 @@ const nl: AppTranslation = {
         saved: 'Notificatie opgeslagen',
         deleted: 'Notificatie verwijderd',
         columns: {
+            notificationType: 'Type',
             targetApp: 'Applicatie',
             startAt: 'Begint',
             endsAt: 'Eindigt',
@@ -47,6 +48,12 @@ const nl: AppTranslation = {
             noApplications: 'Geen applicaties gevonden',
             startInPast: 'De start mag niet in het verleden liggen',
             targetAppPlaceholder: 'Kies een applicatie',
+            notificationType: 'Type',
+            notificationTypes: {
+                INFO: 'Info',
+                WARNING: 'Waarschuwing',
+                DANGER: 'Gevaar',
+            },
             targetAppRequired: 'Kies een applicatie',
             textRequired: 'Vul de tekst van de melding in',
             invalidPeriod: 'Het einde moet na de start liggen',
@@ -70,6 +77,8 @@ const nl: AppTranslation = {
             'De tekst als HTML gerenderd (en gesanitized), dit is de standaard:',
         markdownDescription: 'De markdown-bron:',
         responseTitle: 'Antwoord',
+        typeDescription:
+            'Het notificationType is INFO, WARNING of DANGER, zodat de applicatie de notificatie in een passende stijl kan tonen.',
         unauthorized: 'Een onjuiste gebruikersnaam of wachtwoord geeft 401.',
         howTitle: 'Hoe het werkt',
         howSource:

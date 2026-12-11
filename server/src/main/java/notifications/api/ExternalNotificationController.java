@@ -2,6 +2,7 @@ package notifications.api;
 
 import notifications.markdown.MarkdownRenderer;
 import notifications.model.Notification;
+import notifications.model.NotificationType;
 import notifications.repository.NotificationRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,7 +24,7 @@ public class ExternalNotificationController {
     public enum Format {html, markdown}
 
     public record ExternalNotification(Long id, Instant startAt, Instant endsAt, String creator, String text,
-                                       Format format) {
+                                       Format format, NotificationType notificationType) {
     }
 
     private final NotificationRepository repository;
@@ -44,7 +45,8 @@ public class ExternalNotificationController {
                         authentication.getName(), now, now);
         return active.stream()
                 .map(n -> new ExternalNotification(n.getId(), n.getStartAt(), n.getEndsAt(), n.getCreator(),
-                        format == Format.html ? markdownRenderer.toHtml(n.getHtmlText()) : n.getHtmlText(), format))
+                        format == Format.html ? markdownRenderer.toHtml(n.getHtmlText()) : n.getHtmlText(), format,
+                        n.getNotificationType()))
                 .toList();
     }
 }

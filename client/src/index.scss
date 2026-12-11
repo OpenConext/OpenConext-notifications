@@ -131,6 +131,11 @@ main {
         background-color: var(--background);
     }
 
+    [data-slot='native-select-wrapper'],
+    [data-slot='native-select'] {
+        width: 100%;
+    }
+
     .field {
         display: flex;
         flex-direction: column;
@@ -141,9 +146,9 @@ main {
         color: var(--destructive);
     }
 
-    // the application combobox is half the width, full width on small screens
+    // the application combobox fills its grid cell
     .combobox {
-        width: 50%;
+        width: 100%;
     }
 
     .dates {
@@ -177,8 +182,13 @@ main {
     width: 100%;
     max-width: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+
+    // the ellipsis must be on the block that holds the text, not on the cell
+    > div {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 
 // narrower screens: shorten the text column first, then drop it until the mobile cards take over
